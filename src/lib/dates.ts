@@ -31,9 +31,10 @@ export function parseDateBR(value: string): string | null {
   return isValid(date) ? toISODate(date) : null
 }
 
-/** Date -> "dez. de 2026" */
+/** Date -> "Dezembro de 2026" */
 export function formatMonthYear(date: Date): string {
-  return format(date, "MMM 'de' yyyy", { locale: ptBR })
+  const s = format(date, "MMMM 'de' yyyy", { locale: ptBR })
+  return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
 /** Date -> "dez/26" (eixos de gráfico) */
