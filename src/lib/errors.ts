@@ -12,6 +12,12 @@ const MESSAGES: Record<string, string> = {
   P0002: 'Registro não encontrado.',
   PGRST301: 'Sua sessão expirou. Entre novamente.',
   invalid_credentials: 'E-mail ou senha incorretos.',
+  email_not_confirmed: 'Confirme seu e-mail antes de entrar.',
+  over_request_rate_limit: 'Muitas tentativas. Aguarde alguns minutos.',
+  over_email_send_rate_limit: 'Muitos e-mails enviados. Aguarde alguns minutos.',
+  same_password: 'A nova senha precisa ser diferente da atual.',
+  weak_password: 'Senha fraca. Use mais caracteres, letras e números.',
+  user_banned: 'Acesso bloqueado. Fale com o administrador.',
 }
 
 export class AppError extends Error {
