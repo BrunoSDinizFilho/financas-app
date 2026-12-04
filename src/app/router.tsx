@@ -4,7 +4,8 @@ import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/ProtectedRoute'
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage'
-import { StyleGuidePage } from '@/pages/StyleGuidePage'
+import { CategoriesPage } from '@/pages/CategoriesPage'
+import { ExpensesPage } from '@/pages/ExpensesPage'
 
 export const router = createBrowserRouter([
   {
@@ -21,8 +22,12 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <AppLayout />,
-        // Etapa 3 substitui o guia visual pelo Dashboard e adiciona as demais telas
-        children: [{ path: '/', element: <StyleGuidePage /> }],
+        children: [
+          // Recharts só é baixado quando o dashboard abre
+          { path: '/', lazy: async () => ({ Component: (await import('@/pages/DashboardPage')).DashboardPage }) },
+          { path: '/despesas', element: <ExpensesPage /> },
+          { path: '/categorias', element: <CategoriesPage /> },
+        ],
       },
     ],
   },
